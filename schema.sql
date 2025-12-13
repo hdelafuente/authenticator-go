@@ -7,3 +7,13 @@ CREATE TABLE "users" (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE "mfa_keys" (
+    id SERIAL PRIMARY KEY,
+    user_uuid UUID REFERENCES users (uuid) ON DELETE CASCADE,
+    secret VARCHAR(255) NOT NULL,
+    valid_until TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    validated_at TIMESTAMP
+);

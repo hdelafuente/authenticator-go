@@ -9,6 +9,7 @@ import (
 
 	"auth-api/src/controllers"
 	"auth-api/src/db"
+	"auth-api/src/shared"
 
 	"github.com/gorilla/mux"
 )
@@ -35,6 +36,7 @@ func LoggingMiddleware(next http.Handler) http.Handler {
 func main() {
 	db.InitDB()
 	defer db.CloseDB()
+	shared.InitEmailClient()
 
 	router := mux.NewRouter()
 
@@ -52,6 +54,7 @@ func main() {
 	router.HandleFunc("/users", controllers.GetUsersController).Methods("GET")
 	router.HandleFunc("/users", controllers.CreateUserController).Methods("POST")
 	router.HandleFunc("/login", controllers.LoginController).Methods("POST")
+	router.HandleFunc("/verify-mfa", controllers.VerifyMFAController).Methods("POST")
 
 	// Init server on port 8080
 	http.ListenAndServe(":8080", router)

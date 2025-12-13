@@ -11,6 +11,11 @@ type LoginRequest struct {
 	Password string `json:"password"`
 }
 
+type VerifyMFARequest struct {
+	UserUuid string `json:"user_uuid"`
+	Code     string `json:"code"`
+}
+
 type CreateUserRequest struct {
 	Name     string `json:"name"`
 	Email    string `json:"email"`
